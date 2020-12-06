@@ -94,7 +94,61 @@ Template - can ignore:
   - The damage performed by standing on ice is considered melting damage (used for Snowmans melting for example)
   - Damage performed when standing in the rain is considered custom damage
 * Thread safety grade: low
-  - Reads word (pretty much not thread safe at all)
+  - World I/O (pretty much not thread safe at all)
   - Damage blocking is thread safe however
 * Internal thread safety: full
   - Uses magic constants
+
+
+## Blizzard
+* Legacy ID: 6
+* Applicable tools: Bow
+* Conflicting enchantments: Firestorm
+* Maximum level: 3
+* Description: Spawns a blizzard where the arrow strikes freezing nearby entities
+* Quirks:
+  - The area of effect is the sum of the aoe modifier an the level of the enchantment
+  - The area of effect is half the length, width and height of the cube that is used similarly to the range calculation used for the Anthropomorphism enchantment
+  - Only living entities are affected by the effect
+  - The slowness type effect is given to every affected living entity in the affected region with the duration being 50 + 50 * level * power ticks and the intensity being level * power * 2.
+  - The entities are damaged with a 0 damage attack to determine whether they are protected from the damage
+* Thread safety grade: minimal
+  - World I/O
+* Internal thread safety: undetermined
+
+
+## Bounce
+* Legacy ID: 7
+* Applicable tools: Boots
+* Conflicting enchantments: None!
+* Maximum level: 5
+* Description: Shoots you in the air if you jump on slime blocks
+* Quirks: 
+  - The player is only launched if the speed is sub-0
+  - The players is also only launched if it's standing on a slime block, there is a slime block below it or if there is a slime block two blocks below it and level * power is greater than 2.
+  - The player is not launched if the player is sneaking, else the fall distance is set to 0.
+  - The new velocity of the player after it has been launched is 0.56 * level * power.
+* Thread safety grade: minimal
+  - World I/O
+* Internal thread safety:
+* Note: The enchantment seems to have been originally intended to maintain momentum on slime blocks, however it is far from that right now; unless upstream changes this, it will not be altered on our part due to it being considered work as intended for us (no bug reports so far)
+
+
+## Burst
+* Legacy ID: 8
+* Applicable tools: Bow
+* Conflicting enchantments: Spread
+* Maximum level: 3
+* Description: Rapidly fires arrows in series
+* Quirks:
+  - The player may even shoot if the arrows vanish after interacting
+  - The player may still be shooting even after it has released it's bow or when it switched to a different item
+  - power * level + 1 arrows are shot every interaction
+  - The arrows are shot at an interval of two ticks in between
+  - The shoot bow event is 
+* Thread safety grade: Medium
+  - Uses tasks to perform future operations, the contents of the tasks may however not the thread safe on their own (investigation required)
+  - Inventory I/O
+  - Unforeseen consequences if the player logs out
+* Internal thread safety: Medium
+  - **Unforeseen consequences if the player logs out**
