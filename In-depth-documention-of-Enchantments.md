@@ -1,7 +1,7 @@
 (Note: this page is still work in progress, it's probably not going to be finished any time soon)
 
 Description of obscure fields:
- - Legacy ID: used only within PDC getters, can be ignored for 98% of server owners.
+ - Legacy ID: used only within PDC getters, can be ignored for 99.4% of server owners.
  - Thread safety: An estimate of how well the enchantment would perform if it were to be executed asynchronously.
  - Internal thread safety: An estimate of how well the internal components of an enchantment would behave if run asynchronously, server API calls are assumed to be very thread safe. - This is mostly the only thing that can be changed by developers in terms of thread safety
 
@@ -152,3 +152,41 @@ Template - can ignore:
   - Unforeseen consequences if the player logs out
 * Internal thread safety: Medium
   - **Unforeseen consequences if the player logs out**
+
+## Combustion
+* Legacy ID: 9
+* Applicable tools: Chestplate
+* Conflicting enchantments: None!
+* Maximum level: 4
+* Description: Lights attacking entities on fire when player is attacked
+* Quirks:
+  - Even Arrow damage lits the entity
+* Thread safety grade: Low
+  - It doesn't make sense to fire it in async as it's logic is very minimal
+* Internal thread safety: Full
+
+## Conversion
+* Legacy ID: 10
+* Applicable tools: Sword
+* Conflicting enchantments: None!
+* Maximum level: 4
+* Description: Converts XP to health when right clicking and sneaking
+* Quirks:
+ - Consumes levels, not individual XP Points
+* Thread safety grade: HIGH
+ - Race conditions could be an issue
+ - Already is pretty thread safe
+* Internal thread safety: FULL
+ - Race conditions could be an issue, although a weak one
+
+## Decapitation
+* Legacy ID: 11
+* Applicable tools: Sword
+* Conflicting enchantments: None!
+* Maximum level: 4
+* Description: Increases the chance for dropping the enemies head on death
+* Quirks:
+ - Highest change is a 50% drop rate
+* Thread safety grade: unknown
+* Internal thread safety: Full
+ - No interesting logic
